@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.1",
+ "data_version": "weather_zone_daily_v1_8733e21bf613",
+ "kind": "allocation_comparison",
+ "is_simulated": true,
+ "scope": "simulation",
+ "units": {
+  "share": "percent"
+ },
+ "body": {
+  "crop": "rice",
+  "available_filters": {
+   "supply": [
+    {
+     "value": 0.5,
+     "pct": 50
+    },
+    {
+     "value": 0.65,
+     "pct": 65
+    },
+    {
+     "value": 0.8,
+     "pct": 80
+    }
+   ],
+   "scenario": [
+    "none",
+    "cut40x20_surprise",
+    "cut40x45_surprise"
+   ],
+   "reservoir_days": [
+    0,
+    3,
+    14
+   ]
+  },
+  "headline_metric": "demand_satisfied_pct",
+  "filters": {
+   "supply": 0.8,
+   "scenario": "all",
+   "reservoir_days": 3
+  },
+  "n_weather_sets": 36,
+  "n_conditions": 108,
+  "methods": [
+   {
+    "id": "by_area",
+    "yield_idx_pct": 70.2661,
+    "demand_satisfied_pct": 70.2661,
+    "weakest_unit_pct": 59.5699,
+    "service_days_pct": 31.2693
+   },
+   {
+    "id": "by_demand",
+    "yield_idx_pct": 69.2221,
+    "demand_satisfied_pct": 69.2221,
+    "weakest_unit_pct": 68.3945,
+    "service_days_pct": 23.2662
+   },
+   {
+    "id": "LP_rolling",
+    "yield_idx_pct": 72.2296,
+    "demand_satisfied_pct": 72.2296,
+    "weakest_unit_pct": 45.4499,
+    "service_days_pct": 63.6628
+   },
+   {
+    "id": "LP_cum_fair",
+    "yield_idx_pct": 70.1549,
+    "demand_satisfied_pct": 70.1549,
+    "weakest_unit_pct": 65.4427,
+    "service_days_pct": 53.8256
+   }
+  ],
+  "worst_off_method": "LP_rolling",
+  "vs_best_rule_same_reservoir": {
+   "mean_diff_pts": 1.9635,
+   "win": 108,
+   "tie": 0,
+   "loss": 0,
+   "n": 108
+  },
+  "vs_best_rule_any_reservoir": {
+   "mean_diff_pts": -0.4424,
+   "win": 11,
+   "tie": 17,
+   "loss": 80,
+   "n": 108
+  }
+ }
+}

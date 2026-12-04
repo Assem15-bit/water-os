@@ -1,0 +1,4 @@
+Crop,Policy,Seasonal demand satisfied,Weakest zone,Strongest zone,Estimated relative yield
+rice,Fixed priority order (no optimizer),74.5%,36.7%,100.0%,65.5%
+rice,LP + 7-day average forecast,65.4%,65.4%,65.4%,53.3%
+rice,LP + ML forecast (SVR),67.7%,67.7%,67.7%,56.4%

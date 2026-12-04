@@ -1,0 +1,52 @@
+{
+ "data_version": "weather_zone_daily_v1_8733e21bf613",
+ "source": "archive_daily.parquet (Drive 1YxnTytqDteA-Hbe9Ld0ns8B9zN0D7uhQ, Nov 29 original), NASA POWER zone-level, 4 locations x 11 seasons",
+ "rows": 13860,
+ "columns": [
+  "location",
+  "crop",
+  "season",
+  "date",
+  "age",
+  "temperature_c",
+  "tmax_c",
+  "tmin_c",
+  "humidity_pct",
+  "rainfall_mm",
+  "wind_speed_m_s",
+  "solar_radiation_mj_m2_day",
+  "kc",
+  "et0",
+  "etc"
+ ],
+ "dtypes": {
+  "location": "object",
+  "crop": "object",
+  "season": "int64",
+  "date": "datetime64[ns]",
+  "age": "int64",
+  "temperature_c": "float64",
+  "tmax_c": "float64",
+  "tmin_c": "float64",
+  "humidity_pct": "float64",
+  "rainfall_mm": "float64",
+  "wind_speed_m_s": "float64",
+  "solar_radiation_mj_m2_day": "float64",
+  "kc": "float64",
+  "et0": "float64",
+  "etc": "float64"
+ },
+ "sha256": "8733e21bf61363c842d8257e357230be432fc15c90681571343066cfb2ff9a7d",
+ "bytes": 517289,
+ "nulls": 0,
+ "dup_keys": 0,
+ "key": [
+  "location",
+  "crop",
+  "season",
+  "date"
+ ],
+ "versions": {
+  "pandas": "2.3.3"
+ }
+}

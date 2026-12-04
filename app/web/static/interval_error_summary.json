@@ -1,0 +1,61 @@
+{
+ "schema_version": "1.0",
+ "data_version": "weather_zone_daily_v1_8733e21bf613",
+ "kind": "interval_error_summary",
+ "is_simulated": false,
+ "units": {
+  "error": "percent of observed total"
+ },
+ "body": {
+  "rows": [
+   {
+    "crop": "rice",
+    "horizon_days": 7,
+    "error_pct": {
+     "persistence": 6.5272,
+     "historical_average": 4.0619,
+     "no_ml_anomaly_baseline": 3.9941,
+     "model": 3.7456
+    },
+    "n_test_seasons": 9
+   },
+   {
+    "crop": "rice",
+    "horizon_days": 10,
+    "error_pct": {
+     "persistence": 6.8934,
+     "historical_average": 3.6023,
+     "no_ml_anomaly_baseline": 3.5096,
+     "model": 3.3623
+    },
+    "n_test_seasons": 9
+   },
+   {
+    "crop": "wheat",
+    "horizon_days": 7,
+    "error_pct": {
+     "persistence": 15.0604,
+     "historical_average": 10.7308,
+     "no_ml_anomaly_baseline": 10.0398,
+     "model": 9.549
+    },
+    "n_test_seasons": 9
+   },
+   {
+    "crop": "wheat",
+    "horizon_days": 10,
+    "error_pct": {
+     "persistence": 16.0717,
+     "historical_average": 9.8348,
+     "no_ml_anomaly_baseline": 9.2496,
+     "model": 8.9297
+    },
+    "n_test_seasons": 9
+   }
+  ],
+  "claims_allowed": {
+   "rice_10d_vs_historical_average": false,
+   "wheat_vs_historical_average": true
+  }
+ }
+}

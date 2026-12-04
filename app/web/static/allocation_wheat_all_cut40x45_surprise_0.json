@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.1",
+ "data_version": "weather_zone_daily_v1_8733e21bf613",
+ "kind": "allocation_comparison",
+ "is_simulated": true,
+ "scope": "simulation",
+ "units": {
+  "share": "percent"
+ },
+ "body": {
+  "crop": "wheat",
+  "available_filters": {
+   "supply": [
+    {
+     "value": 0.5,
+     "pct": 50
+    },
+    {
+     "value": 0.65,
+     "pct": 65
+    },
+    {
+     "value": 0.8,
+     "pct": 80
+    }
+   ],
+   "scenario": [
+    "none",
+    "cut40x20_surprise",
+    "cut40x45_surprise"
+   ],
+   "reservoir_days": [
+    0,
+    3,
+    14
+   ]
+  },
+  "headline_metric": "yield_idx_pct",
+  "filters": {
+   "supply": "all",
+   "scenario": "cut40x45_surprise",
+   "reservoir_days": 0
+  },
+  "n_weather_sets": 36,
+  "n_conditions": 108,
+  "methods": [
+   {
+    "id": "by_area",
+    "yield_idx_pct": 57.0465,
+    "demand_satisfied_pct": 55.1784,
+    "weakest_unit_pct": 54.9983,
+    "service_days_pct": 51.1048
+   },
+   {
+    "id": "by_demand",
+    "yield_idx_pct": 56.9385,
+    "demand_satisfied_pct": 55.2818,
+    "weakest_unit_pct": 50.5799,
+    "service_days_pct": 51.034
+   },
+   {
+    "id": "LP_rolling",
+    "yield_idx_pct": 57.5799,
+    "demand_satisfied_pct": 55.944,
+    "weakest_unit_pct": 48.4456,
+    "service_days_pct": 51.3391
+   },
+   {
+    "id": "LP_cum_fair",
+    "yield_idx_pct": 58.052,
+    "demand_satisfied_pct": 56.3055,
+    "weakest_unit_pct": 55.6219,
+    "service_days_pct": 53.0072
+   }
+  ],
+  "worst_off_method": "LP_rolling",
+  "vs_best_rule_same_reservoir": {
+   "mean_diff_pts": 0.5287,
+   "win": 105,
+   "tie": 3,
+   "loss": 0,
+   "n": 108
+  },
+  "vs_best_rule_any_reservoir": {
+   "mean_diff_pts": 0.5261,
+   "win": 105,
+   "tie": 3,
+   "loss": 0,
+   "n": 108
+  }
+ }
+}
