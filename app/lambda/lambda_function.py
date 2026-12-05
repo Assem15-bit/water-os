@@ -1,4 +1,4 @@
-import json, os, boto3
+import json, os, datetime, boto3
 S3=boto3.client('s3'); B=os.environ['DATA_BUCKET']; P=os.environ.get('DATA_PREFIX','site/data/')
 _c={}
 def load(name):
@@ -73,7 +73,9 @@ def handler(event,ctx=None):
             if crop not in('rice','wheat') or sup not in('all','0.5','0.65','0.8') or sc not in('all','none','cut40x20_surprise','cut40x45_surprise') or res not in('all','0','3','14'): return resp(400,{'error':'bad filter'})
             return resp(200,load(f'allocation_{crop}_{sup}_{sc}_{res}.json'))
         if path.endswith('/api/replay'):
-            crop,zone,season,age=q['crop'],q['zone'],int(q['season']),int(q['age'])
+            try: season,age=int(q['season']),int(q['age'])
+            except ValueError: return resp(400,{'error':'season and age must be whole numbers'})
+            crop,zone=q['crop'],q['zone']
             if crop not in('rice','wheat') or zone not in('central','north','east','south'): return resp(400,{'error':'bad crop or zone'})
             d=load(f'replay_{crop}_{season}_{zone}.json')
             it=next((i for i in d['issues'] if i['age']==age),None)
@@ -83,7 +85,7 @@ def handler(event,ctx=None):
             def tot(H):
                 f=sum(it['fc'][:H]); o=sum(it['obs'][:H]); h=sum(it['hist'][:H])
                 return {'horizon_days':H,'forecast_total_mm':r4(f),'historical_average_total_mm':r4(h),'persistence_total_mm':r4(H*it['pers']),'observed_total_mm':r4(o),'abs_error_pct_of_observed':round(abs(f-o)/o*100,1),'interval':None,'interval_calibrated_for':'day1_only'}
-            return resp(200,{**env,'generated_at':__import__('datetime').datetime.utcnow().isoformat()+'Z','kind':'replay_forecast','units':{'etc':'mm/day','totals':'mm/interval','error':'percent'},
+            return resp(200,{**env,'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()+'Z','kind':'replay_forecast','units':{'etc':'mm/day','totals':'mm/interval','error':'percent'},
               'model_version':{'id':f'svr_h1_{crop}_cutoff{season}','cutoff_season':season},'body':{'crop':crop,'zone':zone,'season_id':season,'issue_date':it['date'],'issue_age':age,'days':days,'totals':[tot(7),tot(10)]}})
         return resp(404,{'error':'unknown route'})
     except KeyError as e: return resp(400,{'error':'missing parameter '+str(e)})

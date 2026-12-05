@@ -34,7 +34,7 @@ function lineChart(o){
   var W=o.w||720,H=o.h||280,m={l:46,r:16,t:16,b:32},all=[],uid='lc'+Math.random().toString(36).slice(2,8);
   o.series.forEach(function(s){s.v.forEach(function(v){if(v!==null&&v!==undefined)all.push(v)})});
   if(o.band)o.band.forEach(function(b){if(b){all.push(b[0],b[1])}});
-  var tk=niceTicks(Math.min.apply(0,all),Math.max.apply(0,all),4),lo=tk[0],hi=tk[tk.length-1],n=o.x.length;
+  var tk=niceTicks(Math.min.apply(null,all),Math.max.apply(null,all),4),lo=tk[0],hi=tk[tk.length-1],n=o.x.length;
   var X=function(i){return m.l+(n===1?(W-m.l-m.r)/2:i*(W-m.l-m.r)/(n-1))},Y=function(v){return H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b)};
   var defs='<defs>';
   o.series.forEach(function(s,si){
@@ -98,7 +98,7 @@ function lineChart(o){
 function barChart(o){
   var W=o.w||720,H=o.h||260,m={l:46,r:14,t:24,b:34},all=[],uid='bc'+Math.random().toString(36).slice(2,8);
   o.groups.forEach(function(g){g.v.forEach(function(v){all.push(v)})});
-  var tk=niceTicks(0,Math.max.apply(0,all),4),hi=tk[tk.length-1]||1,Y=function(v){return H-m.b-v/hi*(H-m.t-m.b)};
+  var tk=niceTicks(0,Math.max.apply(null,all),4),hi=tk[tk.length-1]||1,Y=function(v){return H-m.b-v/hi*(H-m.t-m.b)};
   var gw=(W-m.l-m.r)/o.groups.length,k=o.series.length,bw=Math.min(28,(gw*.74)/k),s='';
   var defs='<defs>';
   o.series.forEach(function(sr,si){
@@ -194,7 +194,7 @@ function opt(v,l,sel){return '<option value="'+v+'"'+(v==sel?' selected':'')+'>'
 function controls(){ensureSel();var cs=cutoffs();
   return '<div class="ctl"><label>'+t('field.crop')+'<select id="s-crop">'+S.meta.body.crops.map(function(c){return opt(c,t('crop.'+c),S.crop)}).join('')+'</select></label>'+
   '<label>'+t('field.zone')+'<select id="s-zone">'+S.meta.body.zones.map(function(z){return opt(z,t('zone.'+z),S.zone)}).join('')+'</select></label>'+
-  '<label>'+t('field.season')+'<select id="s-season">'+cs.map(function(c){var so=seasonObj(c);return opt(c,so?so.label:c,S.season)}).join('')+'</select></label>'+
+  '<label>'+t('field.season')+'<select id="s-season">'+cs.map(function(c){var so=seasonObj(c);return opt(c,esc(so?so.label:c),S.season)}).join('')+'</select></label>'+
   '<label>'+t('forecast.age')+': <b data-testid="ctl-age">'+S.age+'</b><input type="range" id="s-age" min="1" max="'+maxAge()+'" value="'+S.age+'"></label></div>'}
 function bindControls(redraw){
   var c=$('#s-crop');if(!c)return;
@@ -274,7 +274,7 @@ function dashboard(){
   h+='<div class="grid g21" style="margin-top:20px"><div class="card">'+ch(t('dash.day1_title'),t('chart.mae')+' ('+t('unit.mm_day')+'), '+t('dash.lower_better'),seg('seg-crop',m.crops.map(function(c){return [c,t('crop.'+c)]}),S.crop))+
   barChart({groups:rows.map(function(r){var sid=r.season.season_id;return {l:r.season.label,v:[r.svr_mae_mm_per_day,r.persistence_mae_mm_per_day],ids:['num-day1-svr_'+S.crop+'_'+sid,'num-day1-pers_'+S.crop+'_'+sid]}}),series:[{c:'var(--teal)'},{c:'var(--blue)'}],d:3,labels:rows.length<=10,h:270})+
   legend([['var(--teal)',t('dash.model')],['var(--blue)',t('forecast.persistence')]])+'</div>'+
-  '<div class="card">'+ch(t('dash.latest'),t('crop.'+S.crop)+', '+(last?last.season.label:''))+
+  '<div class="card">'+ch(t('dash.latest'),t('crop.'+S.crop)+', '+esc(last?last.season.label:''))+
   (last?'<div class="kpi k4 metric-tile" style="margin-bottom:12px"><div class="l">'+t('dash.model')+'</div><div class="v">'+N('day1','svr_mae_latest',last.svr_mae_mm_per_day,3)+'</div><div class="u">'+t('unit.mm_day')+'</div></div><div class="kpi k1 metric-tile"><div class="l">'+t('forecast.persistence')+'</div><div class="v">'+N('day1','persistence_mae_latest',last.persistence_mae_mm_per_day,3)+'</div><div class="u">'+t('unit.mm_day')+'</div></div>':'')+
   '<p class="hint" style="margin-top:14px;margin-bottom:0">'+t('note.day1_accuracy')+'</p></div></div>';
   var ir=S.ivl.body.rows.filter(function(r){return r.crop===S.crop}),ca=S.ivl.body.claims_allowed||{},ms=['persistence','historical_average','no_ml_anomaly_baseline','model'],cl=['var(--blue)','var(--amber)','#9bb3c7','var(--teal)'];
@@ -346,7 +346,7 @@ function replayView(rep){
   h+='<div class="rp-bar">';
   h+='<button class="btn pri rp-play'+(S.playing?' is-playing':'')+'" id="play" data-testid="play"><span class="rp-play-ic">'+ic+'</span><span class="rp-play-lbl">'+(S.playing?t('replay.pause'):t('replay.play'))+'</span></button>';
   h+='<div class="rp-chips">';
-  h+='<div class="rp-chip rp-chip-date"><span class="rp-chip-k">'+t('field.date')+'</span><b class="rp-chip-v">'+rep.body.issue_date+'</b></div>';
+  h+='<div class="rp-chip rp-chip-date"><span class="rp-chip-k">'+t('field.date')+'</span><b class="rp-chip-v">'+esc(rep.body.issue_date)+'</b></div>';
   h+='<div class="rp-chip rp-chip-model"><span class="rp-chip-k">'+t('replay.model_id')+'</span><b class="rp-chip-v">'+esc(mv.id||'')+'</b></div>';
   h+='<div class="rp-chip rp-chip-cut"><span class="rp-chip-k">'+t('model.cutoff')+'</span><b class="rp-chip-v">'+esc(mv.cutoff_season!==undefined?mv.cutoff_season:sid)+'</b></div>';
   if(mv.n_training_seasons!==undefined){
@@ -424,7 +424,7 @@ function allocView(d) {
   h += fairCard(b);
 
   var best = {};
-  M.forEach(function(m) { best[m] = Math.max.apply(0, b.methods.map(function(x) { return x[m]; })); });
+  M.forEach(function(m) { best[m] = Math.max.apply(null, b.methods.map(function(x) { return x[m]; })); });
 
   var chipColors = {
     rule_area: '#64748B',
